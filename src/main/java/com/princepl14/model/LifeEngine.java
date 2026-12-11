@@ -142,4 +142,31 @@ public class LifeEngine {
         }
         history.clear();
     }
+    public void loadDestinyIntroScene() {
+        clear();
+        autoStopEnabled = false;
+        int midRow = rows / 2;
+        int travelerCol = columns / 4;
+        int pyramidCol = (columns * 3) / 4;
+        int radius = Math.min(rows, columns) / 5;
+        for (int r = midRow - radius; r <= midRow + radius; r++) {
+            for (int c = travelerCol - radius; c <= travelerCol + radius; c++) {
+                int dr = r - midRow;
+                int dc = c - travelerCol;
+                if (dr * dr + dc * dc <= radius * radius) {
+                    if (dr > radius * 0.6 && (c + r) % 2 == 0) continue;
+                    setCell(r, c, OLD_AGE);
+                }
+            }
+        }
+        int pyramidHeight = radius * 2;
+        int topRow = midRow - radius;
+        for (int i = 0; i < pyramidHeight; i++) {
+            int r = topRow + i;
+            int halfWidth = (int) (i * 0.75);
+            for (int c = pyramidCol - halfWidth; c <= pyramidCol + halfWidth; c++) {
+                setCell(r, c, NEWBORN_AGE);
+            }
+        }
+    }
 }

@@ -10,14 +10,16 @@ public class Main {
     static void main(){
         SwingUtilities.invokeLater(() -> {
             SystemLimits limits = new SystemLimits(GamePanel.CELL_SIZE);
-            Dimension gridSize = askGridSize(limits);
-            JFrame frame = new JFrame("Игра \"Жизнь\"");
-            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-            frame.setResizable(false);
-            frame.add(new GamePanel(gridSize.height, gridSize.width));
-            frame.pack();
-            frame.setLocationRelativeTo(null);
-            frame.setVisible(true);
+            int introRows = Math.min(60, limits.getMaxRowsByScreen());
+            int introCols = Math.min(100, limits.getMaxColumnsByScreen());
+            JFrame introFrame = new JFrame("Свет и Тьма");
+            introFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            introFrame.setResizable(false);
+            GamePanel introPanel = new GamePanel(introRows, introCols, () -> startMainGame(limits));
+            introFrame.add(introPanel);
+            introFrame.pack();
+            introFrame.setLocationRelativeTo(null);
+            introFrame.setVisible(true);
         });
     }
     private static Dimension askGridSize(SystemLimits limits){
@@ -55,5 +57,15 @@ public class Main {
                 );
             }
         }
+    }
+    private static void startMainGame(SystemLimits limits) {
+        Dimension gridSize = askGridSize(limits);
+        JFrame frame = new JFrame("Игра \"Жизнь\"");
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setResizable(false);
+        frame.add(new GamePanel(gridSize.height, gridSize.width));
+        frame.pack();
+        frame.setLocationRelativeTo(null);
+        frame.setVisible(true);
     }
 }
